@@ -14,7 +14,7 @@ namespace AtividadeSEmanal4
         private string _cpf;
         private double _saldo;
         private int _limite;
-        private const double _taxaDesconto = 0.03;
+        private const double _taxaDesconto = 0.03; //Valor de 3 Por cento definido no comando da questão
         public double Saldo
             {
             get { return _saldo; }
@@ -24,11 +24,17 @@ namespace AtividadeSEmanal4
         {
             _cpf = cpf;
             _codigoConta = codigoConta;
-            _saldo = 200;
+            _saldo = 200;// Saldo inicial
             _limite = 100;
 
         }
-
+        /// <summary>
+        /// Realiza o saque de um valor da conta, respeitando o saldo e o limite já estabelecido
+        /// </summary>
+        /// <param name="saque">A quantia em dinheiro a ser sacada</param>
+        /// <returns>O saldo atualizado após o saque</returns>
+        /// <exception cref="ArgumentException">Lançada quando o valor é negativo</exception>
+        /// <exception cref="InvalidOperationException">Se o limite for insuficioente para o saque</exception>
         public double Saque(double saque)
         {
             if (saque <= 0) throw new ArgumentException("O valor do saque deve ser maior que zero.");
@@ -42,7 +48,14 @@ namespace AtividadeSEmanal4
             return _saldo;
         }
 
-
+        /// <summary>
+        ///  Realiza o depósito de um valor na conta. 
+        /// Caso a conta esteja com saldo negativo (utilizando o limite), 
+        /// é aplicada uma taxa de desconto de 3% sobre o saldo devedor antes do depósito.
+        /// </summary>
+        /// <param name="deposito">A quantia em dinheiro a ser depositada</param>
+        /// <returns>O saldo atualizado após o depósito</returns>
+        /// <exception cref="ArgumentException">Lançada quando o valor do depósito é negativo ou zero</exception>
         public double Depositar(double deposito)
         {
             if (deposito <= 0) throw new ArgumentException("O valor do depósito deve ser positivo.");
