@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -58,14 +59,11 @@ namespace AtividadeSEmanal4
         /// <exception cref="ArgumentException">Lançada quando o valor do depósito é negativo ou zero</exception>
         public double Depositar(double deposito)
         {
-            if (deposito <= 0) throw new ArgumentException("O valor do depósito deve ser positivo.");
+            if (deposito <= 0) throw new ArgumentException("O valor deve ser positivo.");
 
-            if (_saldo < 0)
-            {
-                _saldo += (_saldo * _taxaDesconto);
-            }
+            // Ousadia: Math.Min garante que a taxa só exista se o saldo for < 0
+            _saldo += deposito + (Math.Min(0, _saldo) * _taxaDesconto);
 
-            _saldo += deposito;
             return _saldo;
         }
         public void ExibirDados()
